@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orientación Universitaria · IES Virgen de la Encina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #E8E2D8;
+      min-height: 100vh;
+      color: #2A1010;
+    }
+
+    /* ── DESKTOP: two-column layout ── */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Left panel — hero, fixed on desktop */
+    .panel-left {
+      background: #7A1228;
+      width: 42%;
+      min-width: 320px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 52px;
+      flex-shrink: 0;
+    }
+
+    /* Right panel — scrollable content */
+    .panel-right {
+      flex: 1;
+      background: #F5F0E8;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 60px 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* ── HERO CONTENT ── */
+    .hero-eyebrow {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #C4909C;
+      margin-bottom: 32px;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 40px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #FFFFFF14;
+    }
+
+    .logo-frame {
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid #C4982B;
+      border-radius: 10px;
+      overflow: hidden;
+      padding: 5px 8px;
+      width: 120px;
+      height: 74px;
+    }
+
+    .logo-frame img { width: 100%; height: 100%; object-fit: contain; }
+
+    .logo-inst {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      color: #C4A080;
+      margin-bottom: 4px;
+    }
+    .logo-city {
+      font-size: 12px;
+      color: #C4909C;
+      font-weight: 300;
+    }
+
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(44px, 4vw, 64px);
+      font-weight: 900;
+      color: #F5F0E8;
+      line-height: 0.95;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: #C4982B;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: #C4909C;
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      padding: 36px 0;
+      border-bottom: 1px solid #E2D8CC;
+    }
+    .section:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .section-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #A09080;
+    }
+
+    .section-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 12px;
+      color: #C4B0A0;
+      font-style: italic;
+    }
+
+    /* ── CONTACT CARDS ── */
+    .contact-grid {
+      display: grid;
+      /* Controla que baje a una columna si el espacio mide menos de 220px */
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .contact-card {
+      background: #EDE8DF;
+      border-radius: 14px;
+      padding: 20px 18px;
+    }
+
+    .contact-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #2A1010;
+      margin-bottom: 14px;
+    }
+
+    .contact-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      padding: 10px 0;
+      border-top: 0.5px solid #D4CCC0;
+      transition: opacity 0.15s ease;
+    }
+
+    .contact-line:hover { opacity: 0.6; }
+
+    .contact-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .contact-icon-ig { stroke: #C4982B; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .contact-icon-wa { fill: #C4982B; }
+
+    .contact-text {
+      font-size: 13px;
+      color: #6A5A50;
+      font-weight: 400;
+      line-height: 1.4;
+      white-space: nowrap; /* Evita que el teléfono se parta en dos líneas */
+    }
+
+    /* ── CTA BLOCK ── */
+    .cta-block {
+      background: #7A1228;
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .cta-block:hover { background-color: #630e1f; }
+
+    .cta-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #C4909C;
+      margin-bottom: 7px;
+    }
+
+    .cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 900;
+      color: #F5F0E8;
+      line-height: 1.1;
+    }
+
+    .cta-arrow {
+      width: 44px;
+      height: 44px;
+      background: #C4982B;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .cta-block:hover .cta-arrow { transform: translate(3px, -3px); }
+
+    .arrow-svg-white {
+      width: 18px;
+      height: 18px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ── RESOURCES GRID ── */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .res-card {
+      background: #EDE8DF;
+      border-radius: 14px;
+      padding: 20px 18px;
+      text-decoration: none;
+      display: block;
+      transition: background 0.15s ease;
+    }
+
+    .res-card:hover { background: #E4DDD4; }
+
+    .res-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: #D4C8BC;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .res-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #2A1010;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .res-sub {
+      font-size: 11px;
+      color: #A09080;
+      font-weight: 300;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      padding-top: 40px;
+      margin-top: auto; /* Empuja el footer siempre al fondo */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 700;
+      font-style: italic;
+      color: #B0A090;
+    }
+
+    .footer-year {
+      font-size: 10px;
+      color: #C4B0A0;
+      letter-spacing: 1.5px;
+      font-weight: 500;
+    }
+
+    /* ── MOBILE: single column ── */
+    @media (max-width: 768px) {
+      .layout {
+        flex-direction: column;
+        min-height: unset;
+      }
+
+      .panel-left {
+        width: 100%;
+        min-width: unset;
+        position: static;
+        height: auto;
+        padding: 48px 24px 40px;
+      }
+
+      .panel-right {
+        width: 100%;
+        height: auto;
+        overflow-y: visible;
+        padding: 40px 24px 48px;
+      }
+
+      .section { padding: 32px 0; }
+
+      .hero-headline { font-size: 48px; }
+
+      .logo-frame { width: 108px; height: 66px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="panel-left">
+      <p class="hero-eyebrow">Orientación universitaria · 2026</p>
+
+      <div class="logo-row">
+        <div class="logo-frame">
+          <img src="logo.jpg" alt="Logo IES Virgen de la Encina">
+        </div>
+        <div class="logo-info">
+          <p class="logo-inst">IES Virgen de la Encina</p>
+          <p class="logo-city">Ponferrada, El Bierzo</p>
+        </div>
+      </div>
+
+      <h1 class="hero-headline">Hemos<br>pasado<br>por <em>aquí.</em></h1>
+      <p class="hero-sub">Todo lo que nos hubiese gustado saber antes de empezar la carrera.</p>
+    </aside>
+
+    <main class="panel-right">
+
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-label">Contáctanos</h2>
+          <span class="section-num">01</span>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <p class="contact-name">Iker</p>
+            <a href="https://instagram.com/iker.rgzz" target="_blank" rel="noopener" class="contact-line" aria-label="Instagram de Iker">
+              <svg class="contact-icon" viewBox="0 0 14 14" aria-hidden="true">
+                <rect x="1" y="1" width="12" height="12" rx="3" class="contact-icon-ig"/>
+                <circle cx="7" cy="7" r="2.8" class="contact-icon-ig"/>
+                <circle cx="10.2" cy="3.8" r="0.6" fill="#C4982B"/>
+              </svg>
+              <span class="contact-text">@iker.rgzz</span>
+            </a>
+            <a href="https://wa.me/34682858453" target="_blank" rel="noopener" class="contact-line" aria-label="WhatsApp de Iker">
+              <svg class="contact-icon" viewBox="0 0 14 14" aria-hidden="true">
+                <path class="contact-icon-wa" d="M7 0.5C3.41 0.5 0.5 3.41 0.5 7c0 1.18.31 2.29.85 3.25L0.5 13.5l3.35-.84A6.48 6.48 0 0 0 7 13.5c3.59 0 6.5-2.91 6.5-6.5S10.59.5 7 .5zm3.2 9.1c-.14.38-.8.73-1.1.77-.28.04-.63.05-.97-.06a8.9 8.9 0 0 1-.88-.33C5.7 9.4 4.7 8.2 4.6 8.06c-.1-.14-.8-1.06-.8-2.02 0-.96.5-1.43.68-1.63.18-.2.38-.25.51-.25h.36c.12 0 .28-.05.44.33.16.38.55 1.34.6 1.44.05.1.08.21.02.34-.07.13-.1.21-.2.33-.1.12-.2.26-.29.35-.1.1-.2.2-.09.4.12.2.52.85 1.12 1.38.77.68 1.42.9 1.62.99.2.1.31.08.43-.05.12-.13.5-.58.63-.78.13-.2.26-.17.44-.1.18.07 1.14.54 1.34.63.2.1.33.14.38.22.05.08.05.46-.09.84z"/>
+              </svg>
+              <span class="contact-text">+34 682 85 84 53</span>
+            </a>
+          </div>
+
+          <div class="contact-card">
+            <p class="contact-name">Carmen</p>
+            <a href="https://instagram.com/carmenncarro" target="_blank" rel="noopener" class="contact-line" aria-label="Instagram de Carmen">
+              <svg class="contact-icon" viewBox="0 0 14 14" aria-hidden="true">
+                <rect x="1" y="1" width="12" height="12" rx="3" class="contact-icon-ig"/>
+                <circle cx="7" cy="7" r="2.8" class="contact-icon-ig"/>
+                <circle cx="10.2" cy="3.8" r="0.6" fill="#C4982B"/>
+              </svg>
+              <span class="contact-text">@carmenncarro</span>
+            </a>
+            <a href="https://wa.me/34659571333" target="_blank" rel="noopener" class="contact-line" aria-label="WhatsApp de Carmen">
+              <svg class="contact-icon" viewBox="0 0 14 14" aria-hidden="true">
+                <path class="contact-icon-wa" d="M7 0.5C3.41 0.5 0.5 3.41 0.5 7c0 1.18.31 2.29.85 3.25L0.5 13.5l3.35-.84A6.48 6.48 0 0 0 7 13.5c3.59 0 6.5-2.91 6.5-6.5S10.59.5 7 .5zm3.2 9.1c-.14.38-.8.73-1.1.77-.28.04-.63.05-.97-.06a8.9 8.9 0 0 1-.88-.33C5.7 9.4 4.7 8.2 4.6 8.06c-.1-.14-.8-1.06-.8-2.02 0-.96.5-1.43.68-1.63.18-.2.38-.25.51-.25h.36c.12 0 .28-.05.44.33.16.38.55 1.34.6 1.44.05.1.08.21.02.34-.07.13-.1.21-.2.33-.1.12-.2.26-.29.35-.1.1-.2.2-.09.4.12.2.52.85 1.12 1.38.77.68 1.42.9 1.62.99.2.1.31.08.43-.05.12-.13.5-.58.63-.78.13-.2.26-.17.44-.1.18.07 1.14.54 1.34.63.2.1.33.14.38.22.05.08.05.46-.09.84z"/>
+              </svg>
+              <span class="contact-text">+34 659 57 13 33</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-label">¿Tienes dudas?</h2>
+          <span class="section-num">02</span>
+        </div>
+
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeS7RU7PtP91xLFJ6T7q1-a5UECJ7zj5f-u-xXB1CtjYfwyhA/viewform?usp=publish-editor" target="_blank" rel="noopener" class="cta-block">
+          <div>
+            <p class="cta-label">Deja tu nombre y contacto</p>
+            <h3 class="cta-title">Mándanos<br>tu pregunta</h3>
+          </div>
+          <div class="cta-arrow">
+            <svg class="arrow-svg-white" viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="13" x2="13" y2="3"/><polyline points="6,3 13,3 13,10"/></svg>
+          </div>
+        </a>
+      </section>
+
+      <footer class="footer">
+        <span class="footer-name">Virgen de la Encina</span>
+        <span class="footer-year">2026</span>
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>
